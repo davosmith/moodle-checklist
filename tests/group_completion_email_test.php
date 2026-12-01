@@ -128,6 +128,10 @@ final class group_completion_email_test extends \advanced_testcase {
 
         // Add one teacher to the group.
         $this->getDataGenerator()->create_group_member(['userid' => $this->teacher->id, 'groupid' => $this->group->id]);
+
+        if ($this->mailsink->count() > 0) {
+            $this->mailsink->clear();
+        }
     }
 
     /**
